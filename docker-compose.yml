@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: otp-postgres
+    environment:
+      POSTGRES_DB: otp
+      POSTGRES_USER: otp
+      POSTGRES_PASSWORD: otp
+    ports:
+      - "5432:5432"
+    volumes:
+      - otp-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U otp -d otp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # SMPP simulator for SMS channel testing.
+  # SMPP port: 2775, web UI: http://localhost:8088
+  # Default credentials (system_id/password): smppclient1 / password
+  smppsim:
+    image: eagafonov/smppsim
+    container_name: otp-smppsim
+    ports:
+      - "2775:2775"
+      - "8088:88"
+
+volumes:
+  otp-pg-data:

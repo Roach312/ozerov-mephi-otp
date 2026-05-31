@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: otp-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/otp}
+    username: ${DB_USERNAME:otp}
+    password: ${DB_PASSWORD:otp}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      continue-on-error: false
+
+app:
+  jwt:
+    # Override in production via the APP_JWT_SECRET environment variable. Must be >= 32 bytes for HS256.
+    secret: ${APP_JWT_SECRET:change-me-please-change-me-please-32bytes-minimum}
+    ttl-seconds: ${APP_JWT_TTL_SECONDS:3600}
+  otp:
+    # How often the scheduler scans for and marks expired codes (milliseconds).
+    expiry-check-interval-ms: ${APP_OTP_EXPIRY_INTERVAL_MS:60000}
+  notification:
+    file:
+      # File (in the project root) used by the FILE delivery channel.
+      path: ${APP_OTP_FILE_PATH:otp-codes.txt}
+
+logging:
+  level:
+    root: INFO
+    ru.mephi.otp: DEBUG
+    org.jsmpp: WARN

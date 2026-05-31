@@ -1,0 +1,26 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Generated OTP code file (created at runtime in project root)
+otp-codes.txt
+
+# Local secrets overrides
+src/main/resources/email.properties.local
+src/main/resources/sms.properties.local
+src/main/resources/telegram.properties.local
